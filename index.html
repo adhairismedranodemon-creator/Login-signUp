@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Glassmorphism Login & Register</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: url('https://i.postimg.cc/bwNrLdcH/file-0000000074f471f79fa82248fc70b643.png') no-repeat center center/cover;
+            transition: background 0.5s ease;
+        }
+
+        .login-box {
+            width: 320px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 { color: #fff; font-size: 20px; margin-bottom: 25px; letter-spacing: 1px; }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .input-group i.main-icon { color: #fff; margin-right: 10px; font-size: 14px; padding-bottom: 8px; }
+
+        .input-group input {
+            width: 100%;
+            padding: 8px 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .toggle-password {
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            padding-bottom: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .toggle-password:hover { color: #00d2ff; }
+
+        .input-group label {
+            position: absolute;
+            left: 25px;
+            bottom: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label { top: -12px; font-size: 10px; color: #00d2ff; }
+
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background: #00d2ff;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+        .login-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-weight: 400;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s ease;
+        }
+        .google-btn:hover { background: rgba(255, 255, 255, 0.35); }
+        .google-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .google-btn:disabled:hover { background: rgba(255, 255, 255, 0.08); }
+
+        .signup-link { color: #fff; margin-top: 15px; font-size: 12px; }
+
+        .forgot-password-link {
+            text-align: right;
+            margin: 10px 0 0;
+            font-size: 11.5px;
+        }
+        .forgot-password-link a {
+            color: #00d2ff;
+            text-decoration: underline;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.15s ease, color 0.15s ease;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .forgot-password-link a:hover { color: #6be0ff; }
+        .forgot-password-link a:active,
+        .forgot-password-link a:focus-visible {
+            color: #6be0ff;
+            transform: scale(0.96);
+        }
+
+        .email-notice {
+            background: rgba(255, 138, 128, 0.15);
+            border: 1px solid rgba(255, 138, 128, 0.4);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-top: 12px;
+            text-align: left;
+        }
+        .email-notice-text {
+            color: #fff;
+            font-size: 11.5px;
+            line-height: 1.5;
+            margin: 0 0 8px;
+        }
+        .email-notice-btn {
+            background: none;
+            border: none;
+            color: #00d2ff;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 0;
+        }
+        .email-notice-btn:hover { color: #6be0ff; }
+        .email-notice-btn:disabled { opacity: 0.6; cursor: default; }
+        .signup-link a {
+            color: #00d2ff;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.15s ease, color 0.15s ease;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .signup-link a:active,
+        .signup-link a:focus-visible {
+            color: #6be0ff;
+            transform: scale(0.96);
+        }
+
+        .hidden { display: none; }
+
+        /* --- VALIDACIÓN: ERRORES INLINE --- */
+        .field-error {
+            color: #ff8a80;
+            font-size: 10.5px;
+            text-align: left;
+            margin: -14px 0 12px 2px;
+            min-height: 13px;
+            line-height: 1.3;
+        }
+        .input-group.input-error { border-bottom-color: #ff8a80; }
+        .checkbox-field-error {
+            margin: 6px 0 12px 2px;
+        }
+        .input-group.input-valid { border-bottom-color: #69f0ae; }
+
+        /* --- INDICADOR DE FUERZA DE CONTRASEÑA --- */
+        .strength-meter {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: -12px;
+            margin-bottom: 6px;
+        }
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.3s ease, background 0.3s ease;
+        }
+        .strength-label {
+            font-size: 10.5px;
+            text-align: left;
+            margin: 0 0 10px 2px;
+            color: rgba(255,255,255,0.75);
+            min-height: 13px;
+        }
+
+        /* --- ACEPTACIÓN DE TÉRMINOS Y CONDICIONES --- */
+        .terms-checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 4px 0 4px;
+            text-align: left;
+        }
+        .terms-checkbox-row input[type="checkbox"] {
+            margin-top: 2px;
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            accent-color: #00d2ff;
+            cursor: pointer;
+        }
+        .terms-checkbox-row label {
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.85);
+            cursor: pointer;
+        }
+        .legal-link {
+            color: #00d2ff;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+            display: inline-block;
+            transition: transform 0.15s ease, color 0.15s ease;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .legal-link:hover { color: #6be0ff; }
+        .legal-link:active,
+        .legal-link:focus-visible {
+            color: #6be0ff;
+            transform: scale(0.96);
+        }
+
+        /* --- PANEL DE DOCUMENTOS LEGALES (Términos / Privacidad) --- */
+        .legal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .legal-backdrop.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .legal-panel {
+            width: 100%;
+            max-width: 380px;
+            max-height: 85vh;
+            background: rgba(30, 30, 40, 0.55);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+        }
+        .legal-backdrop.active .legal-panel {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Fondo distinto (azul/lavanda) para diferenciar el flujo de
+           recuperar contraseña del resto de la app, que es rosado. */
+        .reset-flow-backdrop {
+            background: linear-gradient(160deg, rgba(20, 30, 60, 0.85), rgba(60, 40, 90, 0.85));
+        }
+        .reset-flow-panel {
+            background: rgba(25, 35, 65, 0.7);
+            border: 1px solid rgba(120, 170, 255, 0.3);
+        }
+
+        .reset-resend-timer {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.65);
+            margin: 18px 0 0;
+        }
+
+        .verify-waiting-spinner {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid rgba(0, 210, 255, 0.3);
+            border-top-color: #00d2ff;
+            border-radius: 50%;
+            animation: verify-spin 0.8s linear infinite;
+        }
+        @keyframes verify-spin {
+            to { transform: rotate(360deg); }
+        }
+        .legal-panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            flex-shrink: 0;
+        }
+        .legal-back-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .legal-back-btn:hover { background: rgba(255,255,255,0.28); }
+        .legal-panel-title {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .legal-panel-body {
+            padding: 18px 20px 26px;
+            overflow-y: auto;
+        }
+        .legal-updated { font-size: 11px; color: rgba(255,255,255,0.55); margin: 0 0 14px; }
+        .legal-intro { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.9); margin: 0 0 16px; }
+        .legal-section { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px dashed rgba(255,255,255,0.15); }
+        .legal-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .legal-section-title { font-size: 13px; font-weight: 600; color: #fff; margin: 0 0 8px; }
+        .legal-text { font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.75); margin: 0 0 8px; }
+        .legal-text:last-child { margin-bottom: 0; }
+        .legal-list { margin: 0 0 8px; padding-left: 18px; }
+        .legal-list li { font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.75); margin-bottom: 5px; }
+        .legal-list li:last-child { margin-bottom: 0; }
+
+        /* --- SISTEMA DE ALERTA GLASSMORPHISM MINIMALISTA --- */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .toast {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor para notificaciones flotantes -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="login-box">
+        <!-- FORMULARIO DE LOGIN -->
+        <div id="loginSection">
+            <h2>Bienvenido/a de nuevo</h2>
+            <form id="loginForm" autocomplete="off">
+                <div class="input-group">
+                    <i class="fas fa-envelope main-icon"></i>
+                    <input type="email" id="loginEmail" required>
+                    <label>Correo electrónico</label>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock main-icon"></i>
+                    <input type="password" id="loginPassword" required>
+                    <label>Contraseña</label>
+                    <i class="fas fa-eye toggle-password" id="loginEye"></i>
+                </div>
+                
+                <button type="button" id="signInBtn" class="login-btn">INICIAR SESIÓN</button>
+
+                <p class="forgot-password-link">
+                    <a id="openForgotPassword">¿Olvidaste tu contraseña?</a>
+                </p>
+
+                <div id="emailNotVerifiedNotice" class="email-notice hidden">
+                    <p class="email-notice-text">Debes verificar tu correo antes de iniciar sesión. Revisa tu bandeja de entrada (y la carpeta de spam).</p>
+                    <button type="button" id="resendVerificationBtn" class="email-notice-btn">Reenviar correo de verificación</button>
+                </div>
+                
+                <button type="button" id="googleLogin" class="google-btn">
+                    <i class="fab fa-google"></i> Continuar con Google
+                </button>
+                
+                <p class="signup-link">
+                    ¿Nueva/o por aquí? <a id="goToRegister">Crear cuenta</a>
+                </p>
+            </form>
+        </div>
+
+        <!-- FORMULARIO DE REGISTRO -->
+        <div id="registerSection" class="hidden">
+            <h2>¡Crea tu cuenta!</h2>
+            <form id="registerForm" autocomplete="off">
+                <div class="input-group">
+                    <i class="fas fa-envelope main-icon"></i>
+                    <input type="email" id="registerEmail" required>
+                    <label>Correo electrónico</label>
+                </div>
+                <p class="field-error" id="registerEmailError"></p>
+
+                <div class="input-group">
+                    <i class="fas fa-user main-icon"></i>
+                    <input type="text" id="registerUsername" required maxlength="30">
+                    <label>Nombre de usuario</label>
+                </div>
+                <p class="field-error" id="registerUsernameError"></p>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock main-icon"></i>
+                    <input type="password" id="registerPassword" required maxlength="64">
+                    <label>Contraseña</label>
+                    <i class="fas fa-eye toggle-password" id="registerEye"></i>
+                </div>
+                <div class="strength-meter" id="strengthMeter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <p class="strength-label" id="strengthLabel"></p>
+                <p class="field-error" id="registerPasswordError"></p>
+
+                <div class="terms-checkbox-row">
+                    <input type="checkbox" id="acceptTerms">
+                    <label for="acceptTerms">He leído y acepto los <a class="legal-link" id="openTermsLink">Términos y Condiciones</a> y la <a class="legal-link" id="openPrivacyLink">Política de Privacidad</a> de SweetBook.</label>
+                </div>
+                <p class="field-error checkbox-field-error" id="acceptTermsError"></p>
+                
+                <button type="button" id="signUpBtn" class="login-btn">CREAR CUENTA</button>
+
+                <button type="button" id="googleRegister" class="google-btn">
+                    <i class="fab fa-google"></i> Continuar con Google
+                </button>
+                
+                <p class="signup-link">
+                    ¿Ya tienes una cuenta? <a id="goToLogin">Inicia sesión</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Panel: Recuperar contraseña -->
+    <div class="legal-backdrop reset-flow-backdrop" id="forgotPasswordBackdrop" onclick="if(event.target.id==='forgotPasswordBackdrop') closeForgotPasswordPanel()">
+        <div class="legal-panel reset-flow-panel">
+            <div class="legal-panel-header">
+                <button type="button" class="legal-back-btn" onclick="closeForgotPasswordPanel()" aria-label="Volver">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                </button>
+                <p class="legal-panel-title">Recuperar contraseña</p>
+            </div>
+            <div class="legal-panel-body">
+                <p class="legal-intro">Escribe el correo con el que creaste tu cuenta. Te enviaremos un enlace para restablecer tu contraseña.</p>
+                <div class="input-group" style="border-bottom-color: rgba(255,255,255,0.3);">
+                    <i class="fas fa-envelope main-icon"></i>
+                    <input type="email" id="forgotPasswordEmail" required>
+                    <label>Correo electrónico</label>
+                </div>
+                <p class="field-error" id="forgotPasswordError"></p>
+                <button type="button" id="sendResetBtn" class="login-btn" style="margin-top: 8px;">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel: Esperando que el usuario complete el cambio de contraseña -->
+    <div class="legal-backdrop reset-flow-backdrop" id="resetWaitingBackdrop">
+        <div class="legal-panel reset-flow-panel">
+            <div class="legal-panel-header">
+                <p class="legal-panel-title">Revisa tu correo</p>
+            </div>
+            <div class="legal-panel-body" style="text-align: center;">
+                <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(0,210,255,0.15); display: flex; align-items: center; justify-content: center; margin: 4px auto 18px;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>
+                </div>
+                <p class="legal-intro" style="margin-bottom: 10px;">Te enviamos un enlace para restablecer tu contraseña a:</p>
+                <p class="legal-intro" id="resetWaitingEmail" style="font-weight: 600; color: #00d2ff; margin-bottom: 18px;"></p>
+                <p class="legal-text">Abre ese correo y sigue el enlace para crear una nueva contraseña. Si no lo ves en tu bandeja de entrada, revisa también la carpeta de <strong>spam o correo no deseado</strong>.</p>
+
+                <p class="reset-resend-timer" id="resendTimerText">Podrás reenviar el correo en <span id="resendCountdown">50</span> s</p>
+                <button type="button" id="resendResetBtn" class="google-btn" style="margin-top: 10px;" disabled>Reenviar correo</button>
+                <button type="button" id="doneWaitingBtn" class="login-btn" style="margin-top: 10px;">Volver a iniciar sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel: Esperando verificación de correo (con detección automática) -->
+    <div class="legal-backdrop reset-flow-backdrop" id="emailVerifyWaitingBackdrop">
+        <div class="legal-panel reset-flow-panel">
+            <div class="legal-panel-header">
+                <p class="legal-panel-title">Verifica tu correo</p>
+            </div>
+            <div class="legal-panel-body" style="text-align: center;">
+                <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(0,210,255,0.15); display: flex; align-items: center; justify-content: center; margin: 4px auto 18px;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>
+                </div>
+                <p class="legal-intro" style="margin-bottom: 10px;">Te enviamos un correo de verificación a:</p>
+                <p class="legal-intro" id="emailVerifyWaitingEmail" style="font-weight: 600; color: #00d2ff; margin-bottom: 18px;"></p>
+                <p class="legal-text">Abre ese correo y toca el enlace de verificación. En cuanto lo confirmes, esta pantalla te llevará directo a tu biblioteca — no necesitas volver a iniciar sesión. Si no lo ves en tu bandeja de entrada, revisa también la carpeta de <strong>spam o correo no deseado</strong>.</p>
+
+                <p class="reset-resend-timer" id="verifyWaitingStatus" style="display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <span class="verify-waiting-spinner"></span> Esperando verificación...
+                </p>
+
+                <p class="reset-resend-timer" id="verifyResendTimerText">Podrás reenviar el correo en <span id="verifyResendCountdown">50</span> s</p>
+                <button type="button" id="resendVerifyBtn2" class="google-btn" style="margin-top: 10px;" disabled>Reenviar correo</button>
+                <button type="button" id="cancelVerifyWaitingBtn" class="login-btn" style="margin-top: 10px;">Volver a iniciar sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel: Política de Privacidad -->
+    <div class="legal-backdrop" id="privacyBackdrop" onclick="if(event.target.id==='privacyBackdrop') closeLegalPanel('privacy')">
+        <div class="legal-panel">
+            <div class="legal-panel-header">
+                <button type="button" class="legal-back-btn" onclick="closeLegalPanel('privacy')" aria-label="Volver">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                </button>
+                <p class="legal-panel-title">Política de Privacidad</p>
+            </div>
+            <div class="legal-panel-body">
+                <p class="legal-updated">Última actualización: 3/7/2026</p>
+                <p class="legal-intro">Gracias por utilizar SweetBook. La privacidad y seguridad de tu información son importantes para nosotros. Esta Política de Privacidad explica qué datos recopilamos, cómo los utilizamos y cuáles son tus derechos como usuario.</p>
+                <p class="legal-intro">Al utilizar la aplicación, aceptas las prácticas descritas en esta Política de Privacidad.</p>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">1. Información que recopilamos</p>
+                    <p class="legal-text">Para ofrecer correctamente las funciones de la aplicación, podemos recopilar la siguiente información:</p>
+                    <ul class="legal-list">
+                        <li>Nombre de usuario.</li>
+                        <li>Dirección de correo electrónico.</li>
+                        <li>Fotografía de perfil (si el usuario decide añadir una).</li>
+                        <li>Obras agregadas a la biblioteca.</li>
+                        <li>Estados de lectura o visualización.</li>
+                        <li>Capítulos o episodios registrados.</li>
+                        <li>Calificaciones, emociones, notas y demás información que el usuario decida guardar.</li>
+                        <li>Preferencias de configuración de la aplicación.</li>
+                    </ul>
+                    <p class="legal-text">No recopilamos información personal innecesaria.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">2. Uso de la información</p>
+                    <p class="legal-text">La información recopilada se utiliza únicamente para:</p>
+                    <ul class="legal-list">
+                        <li>Permitir el acceso a la cuenta del usuario.</li>
+                        <li>Sincronizar la biblioteca entre dispositivos.</li>
+                        <li>Guardar el progreso de lectura o visualización.</li>
+                        <li>Mostrar la información registrada por el usuario.</li>
+                        <li>Mejorar el funcionamiento y la estabilidad de la aplicación.</li>
+                        <li>Desarrollar nuevas funciones y mejoras.</li>
+                    </ul>
+                    <p class="legal-text">No vendemos ni compartimos la información personal de nuestros usuarios con terceros con fines comerciales.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">3. Almacenamiento de la información</p>
+                    <p class="legal-text">La información del usuario se almacena utilizando servicios seguros proporcionados por Firebase.</p>
+                    <p class="legal-text">Se aplican medidas de seguridad razonables para proteger los datos contra accesos no autorizados, pérdidas o modificaciones.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">4. Cuenta del usuario</p>
+                    <p class="legal-text">Cada usuario es responsable de mantener la confidencialidad de su cuenta y de sus credenciales de acceso.</p>
+                    <p class="legal-text">En caso de detectar un uso no autorizado, se recomienda cambiar la contraseña inmediatamente.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">5. Eliminación de datos</p>
+                    <p class="legal-text">El usuario podrá modificar o eliminar la información registrada en cualquier momento desde la aplicación.</p>
+                    <p class="legal-text">También podrá solicitar la eliminación de su cuenta y de los datos asociados, de acuerdo con las funciones disponibles.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">6. Uso responsable</p>
+                    <p class="legal-text">La aplicación está destinada exclusivamente a organizar información personal relacionada con obras de entretenimiento.</p>
+                    <p class="legal-text">El usuario es responsable del contenido que registre dentro de su cuenta.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">7. Servicios de terceros</p>
+                    <p class="legal-text">La aplicación puede utilizar servicios de terceros para su funcionamiento, como Firebase.</p>
+                    <p class="legal-text">Estos servicios cuentan con sus propias políticas de privacidad y condiciones de uso.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">8. Actualizaciones de esta política</p>
+                    <p class="legal-text">Esta Política de Privacidad podrá modificarse cuando sea necesario para incorporar nuevas funciones, mejorar la seguridad o cumplir con cambios legales.</p>
+                    <p class="legal-text">Cuando se realicen cambios importantes, estos podrán ser comunicados dentro de la aplicación.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">9. Derechos del usuario</p>
+                    <p class="legal-text">El usuario tiene derecho a:</p>
+                    <ul class="legal-list">
+                        <li>Acceder a la información almacenada en su cuenta.</li>
+                        <li>Modificar sus datos.</li>
+                        <li>Eliminar la información registrada.</li>
+                        <li>Solicitar la eliminación de su cuenta, cuando esta función esté disponible.</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">10. Contacto</p>
+                    <p class="legal-text">Si tienes preguntas, sugerencias o inquietudes relacionadas con esta Política de Privacidad, podrás comunicarte con nosotros a través de los medios de contacto disponibles en la aplicación.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel: Términos y Condiciones -->
+    <div class="legal-backdrop" id="termsBackdrop" onclick="if(event.target.id==='termsBackdrop') closeLegalPanel('terms')">
+        <div class="legal-panel">
+            <div class="legal-panel-header">
+                <button type="button" class="legal-back-btn" onclick="closeLegalPanel('terms')" aria-label="Volver">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                </button>
+                <p class="legal-panel-title">Términos y Condiciones</p>
+            </div>
+            <div class="legal-panel-body">
+                <p class="legal-updated">Última actualización: 3/7/2026</p>
+                <p class="legal-intro">Bienvenido/a a SweetBook.</p>
+                <p class="legal-intro">Estos Términos y Condiciones regulan el uso de la aplicación y los servicios ofrecidos. Al crear una cuenta o utilizar la aplicación, aceptas cumplir con las condiciones descritas en este documento.</p>
+                <p class="legal-intro">Si no estás de acuerdo con alguno de estos términos, te recomendamos no utilizar la aplicación.</p>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">1. Objeto de la aplicación</p>
+                    <p class="legal-text">La aplicación ha sido desarrollada para ayudar a los usuarios a organizar y administrar su biblioteca personal de obras de entretenimiento.</p>
+                    <p class="legal-text">Entre sus funciones se incluyen:</p>
+                    <ul class="legal-list">
+                        <li>Registrar obras.</li>
+                        <li>Organizar el progreso de lectura o visualización.</li>
+                        <li>Guardar notas personales.</li>
+                        <li>Registrar emociones.</li>
+                        <li>Calificar obras.</li>
+                        <li>Gestionar una biblioteca personalizada.</li>
+                        <li>Acceder a estadísticas e insignias (cuando estén disponibles).</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">2. Cuenta de usuario</p>
+                    <p class="legal-text">Para acceder a determinadas funciones será necesario crear una cuenta.</p>
+                    <p class="legal-text">El usuario es responsable de mantener la confidencialidad de sus credenciales y de toda la actividad realizada desde su cuenta.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">3. Uso permitido</p>
+                    <p class="legal-text">El usuario se compromete a utilizar la aplicación de manera responsable y conforme a la legislación aplicable.</p>
+                    <p class="legal-text">No está permitido:</p>
+                    <ul class="legal-list">
+                        <li>Utilizar la aplicación con fines ilegales.</li>
+                        <li>Intentar acceder sin autorización a información de otros usuarios.</li>
+                        <li>Alterar el funcionamiento normal de la aplicación.</li>
+                        <li>Utilizar la aplicación para distribuir contenido malicioso.</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">4. Información registrada</p>
+                    <p class="legal-text">Toda la información introducida por el usuario, incluyendo obras, notas, emociones, calificaciones y demás registros, será responsabilidad exclusiva del propio usuario.</p>
+                    <p class="legal-text">La aplicación actúa únicamente como una herramienta de organización personal.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">5. Disponibilidad del servicio</p>
+                    <p class="legal-text">Aunque procuramos mantener la aplicación disponible en todo momento, pueden producirse interrupciones por mantenimiento, actualizaciones o causas ajenas a nuestro control.</p>
+                    <p class="legal-text">No garantizamos la disponibilidad ininterrumpida del servicio.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">6. Actualizaciones</p>
+                    <p class="legal-text">La aplicación podrá recibir nuevas funciones, mejoras, correcciones o cambios en cualquier momento.</p>
+                    <p class="legal-text">Estas actualizaciones tienen como objetivo mejorar la experiencia del usuario.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">7. Propiedad intelectual</p>
+                    <p class="legal-text">El diseño, la interfaz, el nombre de la aplicación, sus logotipos y sus funciones son propiedad de sus desarrolladores.</p>
+                    <p class="legal-text">Las imágenes, títulos, nombres de obras y demás contenidos relacionados con mangas, animes, dramas, películas, novelas y otras obras pertenecen a sus respectivos autores o propietarios.</p>
+                    <p class="legal-text">La aplicación únicamente permite organizar esta información para uso personal del usuario.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">8. Limitación de responsabilidad</p>
+                    <p class="legal-text">La aplicación se proporciona "tal como está".</p>
+                    <p class="legal-text">No nos hacemos responsables por:</p>
+                    <ul class="legal-list">
+                        <li>La pérdida de información causada por factores externos.</li>
+                        <li>Fallos en servicios de terceros.</li>
+                        <li>Problemas derivados del uso inadecuado de la aplicación.</li>
+                        <li>Interrupciones temporales del servicio.</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">9. Modificaciones de los términos</p>
+                    <p class="legal-text">Nos reservamos el derecho de modificar estos Términos y Condiciones cuando sea necesario.</p>
+                    <p class="legal-text">Cuando existan cambios importantes, estos podrán comunicarse dentro de la aplicación.</p>
+                    <p class="legal-text">El uso continuado de la aplicación implicará la aceptación de los nuevos términos.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">10. Cancelación de cuentas</p>
+                    <p class="legal-text">El usuario podrá dejar de utilizar la aplicación en cualquier momento.</p>
+                    <p class="legal-text">Asimismo, nos reservamos el derecho de suspender o eliminar cuentas que incumplan estos Términos y Condiciones o que sean utilizadas de forma fraudulenta o perjudicial para la aplicación.</p>
+                </div>
+
+                <div class="legal-section">
+                    <p class="legal-section-title">11. Contacto</p>
+                    <p class="legal-text">Si tienes preguntas o inquietudes relacionadas con estos Términos y Condiciones, podrás comunicarte con nosotros a través de los medios de contacto disponibles en la aplicación.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword,
+            updateProfile,
+            GoogleAuthProvider,
+            signInWithPopup,
+            fetchSignInMethodsForEmail,
+            sendEmailVerification,
+            sendPasswordResetEmail,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDyDt-KC1qLwWbjysjlic8H_S-DsrcHTlI",
+            authDomain: "login-password-88575.firebaseapp.com",
+            projectId: "login-password-88575",
+            storageBucket: "login-password-88575.firebasestorage.app",
+            messagingSenderId: "6820691834978",
+            appId: "1:6820691834978:web:fba7adff88908dc453b693"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        // URL a la que se redirige tras iniciar sesión correctamente
+        const REDIRECT_URL = "https://adhairismedranodemon-creator.github.io/Sweet-Book/";
+
+        const bgLogin = "https://i.postimg.cc/bwNrLdcH/file-0000000074f471f79fa82248fc70b643.png";
+        const bgRegister = "https://i.postimg.cc/gJSbzct7/file-00000000038471f58160ab9d7d992afc.png";
+
+        const loginSection = document.getElementById('loginSection');
+        const registerSection = document.getElementById('registerSection');
+        const goToRegister = document.getElementById('goToRegister');
+        const goToLogin = document.getElementById('goToLogin');
+
+        // Función para activar notificaciones temporales sin emojis
+        function showNotification(message) {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = "toast";
+            toast.innerHTML = message;
+
+            container.appendChild(toast);
+
+            setTimeout(() => { toast.classList.add("show"); }, 100);
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+                setTimeout(() => { toast.remove(); }, 400);
+            }, 4000);
+        }
+
+        /* ============ VALIDACIÓN: NOMBRE DE USUARIO ============ */
+        const USERNAME_REGEX = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9_.]+$/;
+
+        // Lista de palabras inapropiadas/insultos comunes en español e inglés.
+        // No es exhaustiva (ningún filtro de este tipo lo es), pero cubre una
+        // buena variedad de los casos más frecuentes, incluyendo términos
+        // comunes de uso cotidiano (no solo los más "fuertes"). Las frases que
+        // normalmente se escriben con espacio ("hijo de puta", "pedazo de
+        // mierda") se incluyen aquí SIN espacio ("hijodeputa", "pedazodemierda"),
+        // porque así es como alguien las escribiría en un nombre de usuario
+        // (que no permite espacios) para intentar colarlas.
+        const BLOCKED_USERNAME_WORDS = [
+            // Español - sexuales/groserías comunes
+            "puta", "puto", "putas", "putos", "mierda", "mierdas", "carajo", "coño",
+            "verga", "vergas", "pendejo", "pendeja", "pendejos", "pendejas",
+            "cabron", "cabrona", "cabrones", "cabronazo", "gilipollas", "joder",
+            "chingar", "chingada", "chingado", "chingas", "singar", "singao", "singada",
+            "culero", "culera", "culo", "concha", "chucha", "polla", "pinga",
+            "mamon", "mamona", "capullo", "capulla", "mamaguevo", "mamahuevo",
+            "mamapinga", "comemierda", "comemierdas",
+            "soplapollas", "soplagaitas", "chupapollas", "chupaculos",
+            "hijodeputa", "hijueputa", "hijodelagranputa", "hijodeperra",
+            "pedazodemierda", "malditasea",
+            // Español - insultos/discriminatorio
+            "idiota", "estupido", "estupida", "imbecil", "retrasado", "retrasada",
+            "maricon", "marica", "maricas", "mariquita", "zorra", "zorras",
+            "perra", "perras", "hijueputa", "hdp", "hp", "malparido", "malparida", "sudaca",
+            "cretino", "cretina", "sinverguenza", "caradura", "desgraciado", "desgraciada",
+            "malnacido", "malnacida", "bastardo", "bastarda", "azaroso", "azarosa",
+            "pariguayo", "lambon", "lambona", "bocon", "bocona", "infeliz", "escoria",
+            // Inglés
+            "fuck", "fucking", "fucker", "fuckface", "fuckwit", "fucknut",
+            "shit", "shithead", "shitface", "shitbag", "dipshit",
+            "bitch", "bitches", "sonofabitch",
+            "asshole", "asswipe", "asshat", "arsehole",
+            "bastard", "cunt", "dick", "dickhead", "dickwad", "prick",
+            "pussy", "whore", "slut", "twat", "wanker", "tosser",
+            "nigger", "nigga", "faggot", "fag", "retard", "retarded", "rape", "rapist",
+            "cock", "motherfucker", "dumbass", "jackass", "scumbag",
+            "douchebag", "douche", "douchecanoe", "imbecile", "bellend", "knobhead"
+        ];
+
+        // Sustituciones típicas de "leetspeak" usadas para disimular palabras
+        // (ej: "p4to", "put0", "m1erda", "ver64"). Las revertimos antes de
+        // comparar. Cubre las sustituciones más comunes y reconocibles; no
+        // pretende atrapar cada variante posible (eso generaría demasiados
+        // falsos positivos en palabras normales).
+        const LEET_SUBSTITUTIONS = {
+            "4": "a", "@": "a", "3": "e", "1": "i", "!": "i",
+            "0": "o", "5": "s", "$": "s", "7": "t", "+": "t",
+            "6": "g", "9": "g", "8": "b"
+        };
+
+        function deleetify(text) {
+            return text.replace(/[4@31!05\$7\+698]/g, (ch) => LEET_SUBSTITUTIONS[ch] || ch);
+        }
+
+        // Quita tildes (á→a, é→e, etc.) y convierte ñ→n, para que el filtro
+        // detecte igual "cabrón" que "cabron", o "sinvergüenza" con ü normal.
+        const ACCENT_MAP = { "á":"a","é":"e","í":"i","ó":"o","ú":"u","ü":"u","ñ":"n" };
+        function stripAccents(text) {
+            return text.replace(/[áéíóúüñ]/g, (ch) => ACCENT_MAP[ch] || ch);
+        }
+
+        // Colapsa 3 o más repeticiones seguidas de una misma letra a una sola
+        // (ej: "puuuta" -> "puta", "fuuuck" -> "fuck"), un truco común para
+        // disimular insultos estirándolos. No toca dobles letras normales
+        // ("Anna", "Bella", "correo") porque esas nunca llegan a 3 repeticiones.
+        function collapseExcessiveRepeats(text) {
+            return text.replace(/([a-z])\1{2,}/g, "$1");
+        }
+
+        function containsBlockedWord(username) {
+            // Quitamos separadores comunes (_ . -), tildes/ñ, revertimos
+            // sustituciones de leetspeak, y colapsamos letras repetidas de
+            // más, antes de comparar. Esto atrapa variantes como "p.u.t.o",
+            // "PUT0", "p_u_t_o4", "cabrón", y "puuuta"/"put000".
+            const normalized = collapseExcessiveRepeats(deleetify(stripAccents(username.toLowerCase().replace(/[_.\-]/g, ""))));
+            // Se bloquea si el nombre ES la palabra, o EMPIEZA/TERMINA con ella
+            // (cubre "puto123", "123puto", "fuckyou", etc.). No se bloquea si
+            // la palabra aparece solo en medio de un nombre más largo, para
+            // evitar falsos positivos como "Dickens" o "Scunthorpe". Esto es
+            // un balance consciente: preferimos que alguien tenga que elegir
+            // otro nombre en un caso raro de falso positivo, antes que dejar
+            // pasar insultos camuflados con texto alrededor.
+            return BLOCKED_USERNAME_WORDS.some(word =>
+                normalized === word ||
+                normalized.startsWith(word) ||
+                normalized.endsWith(word)
+            );
+        }
+
+        function validateUsernameFormat(username) {
+            if (username !== username.trim()) {
+                return "No se permiten espacios al inicio o al final.";
+            }
+            if (username.length < 5) {
+                return "Debe tener al menos 5 caracteres.";
+            }
+            if (username.length > 30) {
+                return "No puede superar los 30 caracteres.";
+            }
+            if (!USERNAME_REGEX.test(username)) {
+                return "Solo letras, números, guion bajo (_) y punto (.).";
+            }
+            if (containsBlockedWord(username)) {
+                return "Ese nombre de usuario no está permitido.";
+            }
+            return null;
+        }
+
+        // Normalizamos a minúsculas para que la unicidad no distinga mayúsculas/minúsculas
+        // (Ana y ana se consideran el mismo nombre de usuario).
+        function usernameKey(username) {
+            return username.toLowerCase();
+        }
+
+        async function isUsernameTaken(username) {
+            const ref = doc(db, "usernames", usernameKey(username));
+            const snap = await getDoc(ref);
+            return snap.exists();
+        }
+
+        /* ============ VALIDACIÓN: CONTRASEÑA ============ */
+        function getPasswordChecks(password) {
+            return {
+                length: password.length >= 8 && password.length <= 64,
+                upper: /[A-Z]/.test(password),
+                lower: /[a-z]/.test(password),
+                number: /[0-9]/.test(password),
+                symbol: /[!@#$%&*?_\-]/.test(password)
+            };
+        }
+
+        function validatePassword(password) {
+            const c = getPasswordChecks(password);
+            if (password.length < 8) return "Debe tener al menos 8 caracteres.";
+            if (password.length > 64) return "No puede superar los 64 caracteres.";
+            if (!c.upper) return "Debe incluir al menos una mayúscula.";
+            if (!c.lower) return "Debe incluir al menos una minúscula.";
+            if (!c.number) return "Debe incluir al menos un número.";
+            if (!c.symbol) return "Debe incluir al menos un símbolo (! @ # $ % & * ? _ -).";
+            return null;
+        }
+
+        function getPasswordStrength(password) {
+            if (!password) return { level: 0, label: "", color: "transparent" };
+            const c = getPasswordChecks(password);
+            const passedCount = [c.upper, c.lower, c.number, c.symbol].filter(Boolean).length;
+
+            if (!c.length || passedCount <= 1) {
+                return { level: 1, label: "Débil", color: "#ff5252" };
+            }
+            if (passedCount === 2) {
+                return { level: 2, label: "Media", color: "#ffca28" };
+            }
+            if (passedCount === 3) {
+                return { level: 3, label: "Fuerte", color: "#66bb6a" };
+            }
+            // Las 4 condiciones cumplidas: fuerte o muy fuerte según longitud extra
+            if (password.length >= 16) {
+                return { level: 4, label: "Muy fuerte", color: "#40c4ff" };
+            }
+            return { level: 3, label: "Fuerte", color: "#66bb6a" };
+        }
+
+        function updateStrengthMeter() {
+            const password = document.getElementById("registerPassword").value;
+            const bar = document.getElementById("strengthBar");
+            const label = document.getElementById("strengthLabel");
+            const strength = getPasswordStrength(password);
+
+            const widthByLevel = { 0: "0%", 1: "25%", 2: "50%", 3: "75%", 4: "100%" };
+            bar.style.width = widthByLevel[strength.level];
+            bar.style.background = strength.color;
+            label.textContent = strength.label;
+            label.style.color = strength.color === "transparent" ? "rgba(255,255,255,0.75)" : strength.color;
+        }
+
+        document.getElementById("registerPassword").addEventListener("input", updateStrengthMeter);
+
+        document.getElementById("registerUsername").addEventListener("input", (e) => {
+            const username = e.target.value;
+            if (!username) {
+                clearFieldError("registerUsername", "registerUsernameError");
+                return;
+            }
+            const error = validateUsernameFormat(username);
+            if (error) {
+                setFieldError("registerUsername", "registerUsernameError", error);
+            } else {
+                setFieldValid("registerUsername", "registerUsernameError");
+            }
+        });
+
+        document.getElementById("registerEmail").addEventListener("input", (e) => {
+            const email = e.target.value.trim();
+            if (!email) {
+                clearFieldError("registerEmail", "registerEmailError");
+                return;
+            }
+            const error = validateEmailFormat(email);
+            if (error) {
+                setFieldError("registerEmail", "registerEmailError", error);
+            } else {
+                setFieldValid("registerEmail", "registerEmailError");
+            }
+        });
+
+        /* ============ VALIDACIÓN: CORREO ELECTRÓNICO ============ */
+        // Formato básico y estricto: exige un solo @, algo antes, dominio con punto, sin arrobas dobles.
+        const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        function validateEmailFormat(email) {
+            if (!email) return "El correo es obligatorio.";
+            if (!EMAIL_REGEX.test(email)) return "Ingresa un correo con formato válido.";
+            return null;
+        }
+
+        function clearFieldError(fieldId, errorId) {
+            document.getElementById(errorId).textContent = "";
+            document.getElementById(fieldId).closest(".input-group").classList.remove("input-error", "input-valid");
+        }
+
+        function setFieldError(fieldId, errorId, message) {
+            document.getElementById(errorId).textContent = message;
+            const group = document.getElementById(fieldId).closest(".input-group");
+            group.classList.add("input-error");
+            group.classList.remove("input-valid");
+        }
+
+        function setFieldValid(fieldId, errorId) {
+            document.getElementById(errorId).textContent = "";
+            const group = document.getElementById(fieldId).closest(".input-group");
+            group.classList.add("input-valid");
+            group.classList.remove("input-error");
+        }
+
+        // 3. REGISTRO CORREO/CONTRASEÑA
+        const signUpBtn = document.getElementById("signUpBtn");
+        signUpBtn.addEventListener("click", async () => {
+            const email = document.getElementById("registerEmail").value.trim();
+            const username = document.getElementById("registerUsername").value;
+            const password = document.getElementById("registerPassword").value;
+
+            clearFieldError("registerEmail", "registerEmailError");
+            clearFieldError("registerUsername", "registerUsernameError");
+            clearFieldError("registerPassword", "registerPasswordError");
+
+            document.getElementById("acceptTermsError").textContent = "";
+
+            let hasError = false;
+
+            // --- Validar correo (formato) ---
+            const emailFormatError = validateEmailFormat(email);
+            if (emailFormatError) {
+                setFieldError("registerEmail", "registerEmailError", emailFormatError);
+                hasError = true;
+            }
+
+            // --- Validar nombre de usuario (formato) ---
+            const usernameFormatError = validateUsernameFormat(username);
+            if (usernameFormatError) {
+                setFieldError("registerUsername", "registerUsernameError", usernameFormatError);
+                hasError = true;
+            }
+
+            // --- Validar contraseña ---
+            const passwordError = validatePassword(password);
+            if (passwordError) {
+                setFieldError("registerPassword", "registerPasswordError", passwordError);
+                hasError = true;
+            }
+
+            // --- Validar aceptación de Términos y Condiciones / Política de Privacidad ---
+            if (!document.getElementById("acceptTerms").checked) {
+                document.getElementById("acceptTermsError").textContent =
+                    "Debes aceptar los Términos y Condiciones y la Política de Privacidad para crear una cuenta.";
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            signUpBtn.disabled = true;
+            const originalLabel = signUpBtn.textContent;
+            signUpBtn.textContent = "Verificando...";
+
+            try {
+                // --- Verificar que el nombre de usuario no esté en uso ---
+                const taken = await isUsernameTaken(username);
+                if (taken) {
+                    setFieldError("registerUsername", "registerUsernameError", "Este nombre de usuario ya está en uso. Elige otro.");
+                    return;
+                }
+                setFieldValid("registerUsername", "registerUsernameError");
+
+                // --- Verificar que el correo no esté ya registrado ---
+                // Nota: si el proyecto de Firebase tiene activada la protección contra
+                // enumeración de correos, este método puede devolver un array vacío
+                // aunque el correo exista. Por eso también capturamos
+                // 'auth/email-already-in-use' en el catch, como respaldo.
+                const existingMethods = await fetchSignInMethodsForEmail(auth, email);
+                if (existingMethods.length > 0) {
+                    setFieldError("registerEmail", "registerEmailError", "Ya existe una cuenta asociada a este correo.");
+                    return;
+                }
+                setFieldValid("registerEmail", "registerEmailError");
+
+                // --- Crear la cuenta ---
+                const credenciales = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(credenciales.user, { displayName: username });
+
+                // --- Reservar el nombre de usuario en Firestore ---
+                await setDoc(doc(db, "usernames", usernameKey(username)), {
+                    uid: credenciales.user.uid,
+                    username: username
+                });
+
+                // --- Enviar correo de verificación ---
+                // La cuenta ya existe, pero no podrá usar la app hasta confirmar
+                // su correo.
+                try {
+                    await sendEmailVerification(credenciales.user);
+                } catch (verificationError) {
+                    console.error("Error enviando correo de verificación:", verificationError);
+                }
+
+                // Mantenemos la sesión activa (sin dejar entrar a la biblioteca)
+                // solo para poder consultar periódicamente si ya verificó su
+                // correo, y detectarlo automáticamente sin que tenga que
+                // volver a iniciar sesión a mano.
+                openEmailVerificationWaitingScreen(credenciales.user, email);
+            } catch (error) {
+                if (error.code === 'auth/email-already-in-use') {
+                    setFieldError("registerEmail", "registerEmailError", "Ya existe una cuenta asociada a este correo.");
+                } else if (error.code === 'auth/invalid-email') {
+                    setFieldError("registerEmail", "registerEmailError", "Firebase no aceptó este correo. Verifica el formato.");
+                } else if (error.code === 'auth/weak-password') {
+                    setFieldError("registerPassword", "registerPasswordError", "Firebase considera esta contraseña demasiado débil.");
+                } else {
+                    showNotification(error.message);
+                }
+            } finally {
+                signUpBtn.disabled = false;
+                signUpBtn.textContent = originalLabel;
+            }
+        });
+
+        // 4. INICIO DE SESIÓN CORREO/CONTRASEÑA
+        const signInBtn = document.getElementById("signInBtn");
+        signInBtn.addEventListener("click", () => {
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            const originalText = signInBtn.textContent;
+            signInBtn.disabled = true;
+            signInBtn.textContent = "Iniciando sesión...";
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then(async (userCredential) => {
+                    const user = userCredential.user;
+
+                    // --- Verificar que el correo esté confirmado ---
+                    // Recargamos el usuario primero: emailVerified puede estar
+                    // desactualizado en el objeto local si se verificó hace poco.
+                    await user.reload();
+                    if (!user.emailVerified) {
+                        await signOut(auth);
+                        showEmailNotVerifiedNotice(email);
+                        signInBtn.disabled = false;
+                        signInBtn.textContent = originalText;
+                        return;
+                    }
+
+                    showNotification("Bienvenido.");
+                    // No restauramos el botón aquí a propósito: la página está
+                    // a punto de redirigir, así que lo dejamos en su estado de
+                    // carga hasta que eso ocurra.
+                    setTimeout(() => {
+                        window.location.href = REDIRECT_URL;
+                    }, 1500);
+                })
+                .catch(() => {
+                    showNotification("Correo o contraseña incorrectos.");
+                    signInBtn.disabled = false;
+                    signInBtn.textContent = originalText;
+                });
+        });
+
+        // Muestra un aviso persistente (no un toast que desaparece) cuando el
+        // correo no está verificado, con opción de reenviar el correo.
+        let pendingVerificationEmail = null;
+        let pendingVerificationPassword = null;
+        function showEmailNotVerifiedNotice(email) {
+            pendingVerificationEmail = email;
+            pendingVerificationPassword = document.getElementById("loginPassword").value;
+            document.getElementById("emailNotVerifiedNotice").classList.remove("hidden");
+        }
+        document.getElementById("resendVerificationBtn").addEventListener("click", async () => {
+            if (!pendingVerificationEmail || !pendingVerificationPassword) return;
+            const btn = document.getElementById("resendVerificationBtn");
+            btn.disabled = true;
+            const originalText = btn.textContent;
+            btn.textContent = "Enviando...";
+            try {
+                // Para reenviar necesitamos una sesión activa momentánea.
+                const cred = await signInWithEmailAndPassword(auth, pendingVerificationEmail, pendingVerificationPassword);
+                await sendEmailVerification(cred.user);
+                await signOut(auth);
+                showNotification("Correo de verificación reenviado. Revisa tu bandeja de entrada.");
+            } catch (err) {
+                showNotification("No se pudo reenviar el correo. Intenta iniciar sesión de nuevo.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        });
+
+        // 5. LÓGICA DE GOOGLE POPUP
+        const googleAuthHandler = (event) => {
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Conectando con Google...';
+
+            signInWithPopup(auth, provider)
+                .then((result) => {
+                    showNotification("Bienvenido " + result.user.displayName + ".");
+                    // No restauramos el botón: la página está a punto de
+                    // redirigir, así que se queda en su estado de carga.
+                    setTimeout(() => {
+                        window.location.href = REDIRECT_URL;
+                    }, 1500);
+                })
+                .catch((error) => {
+                    showNotification("Error: " + error.message);
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                });
+        };
+
+        document.getElementById("googleLogin").addEventListener("click", googleAuthHandler);
+        document.getElementById("googleRegister").addEventListener("click", googleAuthHandler);
+
+
+        // --- Transiciones e Interfaz ---
+        goToRegister.addEventListener('click', () => {
+            loginSection.classList.add('hidden');
+            registerSection.classList.remove('hidden');
+            document.body.style.background = `url('${bgRegister}') no-repeat center center/cover`;
+        });
+
+        goToLogin.addEventListener('click', () => {
+            registerSection.classList.add('hidden');
+            loginSection.classList.remove('hidden');
+            document.body.style.background = `url('${bgLogin}') no-repeat center center/cover`;
+        });
+
+        // --- Documentos legales (Términos y Condiciones / Política de Privacidad) ---
+        function openLegalPanel(which) {
+            const id = which === 'terms' ? 'termsBackdrop' : 'privacyBackdrop';
+            document.getElementById(id).classList.add('active');
+        }
+        window.closeLegalPanel = function (which) {
+            const id = which === 'terms' ? 'termsBackdrop' : 'privacyBackdrop';
+            document.getElementById(id).classList.remove('active');
+        };
+        document.getElementById('openTermsLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            openLegalPanel('terms');
+        });
+        document.getElementById('openPrivacyLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            openLegalPanel('privacy');
+        });
+
+        // --- Recuperar contraseña ---
+        document.getElementById('openForgotPassword').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('forgotPasswordEmail').value = document.getElementById('loginEmail').value || '';
+            document.getElementById('forgotPasswordError').textContent = '';
+            document.getElementById('forgotPasswordBackdrop').classList.add('active');
+        });
+        window.closeForgotPasswordPanel = function () {
+            document.getElementById('forgotPasswordBackdrop').classList.remove('active');
+        };
+
+        // Envía (o reenvía) el correo de reset. Deja el botón deshabilitado
+        // mientras se envía, y lo vuelve a habilitar al terminar; si el
+        // llamador es el botón de reenvío, startResendCountdown() lo
+        // deshabilita de nuevo enseguida para aplicar la espera de 50s.
+        let pendingResetEmail = null;
+        async function sendResetEmailTo(email, btn) {
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+            try {
+                await sendPasswordResetEmail(auth, email);
+            } catch (error) {
+                // Por seguridad, no revelamos si el correo existe o no
+                // (evita que alguien use esto para adivinar cuentas registradas).
+                // Salvo formato inválido, cualquier otro error se trata igual
+                // que un envío "exitoso" de cara al usuario.
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        // --- Temporizador de reenvío (50 segundos) ---
+        const RESEND_WAIT_SECONDS = 50;
+        let resendIntervalId = null;
+
+        function startResendCountdown() {
+            clearInterval(resendIntervalId);
+            let secondsLeft = RESEND_WAIT_SECONDS;
+            const resendBtn = document.getElementById('resendResetBtn');
+            const timerText = document.getElementById('resendTimerText');
+            const countdownEl = document.getElementById('resendCountdown');
+
+            resendBtn.disabled = true;
+            timerText.style.display = 'block';
+            countdownEl.textContent = secondsLeft;
+
+            resendIntervalId = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft <= 0) {
+                    clearInterval(resendIntervalId);
+                    resendBtn.disabled = false;
+                    timerText.style.display = 'none';
+                } else {
+                    countdownEl.textContent = secondsLeft;
+                }
+            }, 1000);
+        }
+
+        document.getElementById('sendResetBtn').addEventListener('click', async () => {
+            const email = document.getElementById('forgotPasswordEmail').value.trim();
+            const errorEl = document.getElementById('forgotPasswordError');
+            errorEl.textContent = '';
+
+            const formatError = validateEmailFormat(email);
+            if (formatError) {
+                errorEl.textContent = formatError;
+                return;
+            }
+
+            const btn = document.getElementById('sendResetBtn');
+            await sendResetEmailTo(email, btn);
+
+            pendingResetEmail = email;
+            document.getElementById('resetWaitingEmail').textContent = email;
+            closeForgotPasswordPanel();
+            document.getElementById('resetWaitingBackdrop').classList.add('active');
+            startResendCountdown();
+        });
+
+        document.getElementById('resendResetBtn').addEventListener('click', async () => {
+            if (!pendingResetEmail) return;
+            const btn = document.getElementById('resendResetBtn');
+            await sendResetEmailTo(pendingResetEmail, btn);
+            showNotification("Correo reenviado. Revisa tu bandeja de entrada (y spam).");
+            startResendCountdown();
+        });
+
+        document.getElementById('doneWaitingBtn').addEventListener('click', () => {
+            document.getElementById('resetWaitingBackdrop').classList.remove('active');
+            clearInterval(resendIntervalId);
+            pendingResetEmail = null;
+        });
+
+        /* ============ VERIFICACIÓN DE CORREO: espera con detección automática ============ */
+        const VERIFY_POLL_SECONDS = 7;
+        let verifyPollIntervalId = null;
+        let verifyResendIntervalId = null;
+        let pendingVerifyUser = null;
+
+        function openEmailVerificationWaitingScreen(user, email) {
+            pendingVerifyUser = user;
+            document.getElementById('emailVerifyWaitingEmail').textContent = email;
+            registerSection.classList.add('hidden');
+            loginSection.classList.add('hidden');
+            document.getElementById('emailVerifyWaitingBackdrop').classList.add('active');
+
+            startVerifyResendCountdown();
+
+            // Consulta periódica: recarga el usuario y revisa si ya verificó.
+            clearInterval(verifyPollIntervalId);
+            verifyPollIntervalId = setInterval(async () => {
+                try {
+                    await user.reload();
+                    if (user.emailVerified) {
+                        clearInterval(verifyPollIntervalId);
+                        clearInterval(verifyResendIntervalId);
+                        document.getElementById('verifyWaitingStatus').innerHTML = '✓ Correo verificado';
+                        setTimeout(() => {
+                            window.location.href = REDIRECT_URL;
+                        }, 900);
+                    }
+                } catch (err) {
+                    console.error("Error comprobando verificación de correo:", err);
+                }
+            }, VERIFY_POLL_SECONDS * 1000);
+        }
+
+        function startVerifyResendCountdown() {
+            clearInterval(verifyResendIntervalId);
+            let secondsLeft = RESEND_WAIT_SECONDS;
+            const resendBtn = document.getElementById('resendVerifyBtn2');
+            const timerText = document.getElementById('verifyResendTimerText');
+            const countdownEl = document.getElementById('verifyResendCountdown');
+
+            resendBtn.disabled = true;
+            timerText.style.display = 'block';
+            countdownEl.textContent = secondsLeft;
+
+            verifyResendIntervalId = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft <= 0) {
+                    clearInterval(verifyResendIntervalId);
+                    resendBtn.disabled = false;
+                    timerText.style.display = 'none';
+                } else {
+                    countdownEl.textContent = secondsLeft;
+                }
+            }, 1000);
+        }
+
+        document.getElementById('resendVerifyBtn2').addEventListener('click', async () => {
+            if (!pendingVerifyUser) return;
+            const btn = document.getElementById('resendVerifyBtn2');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+            try {
+                await sendEmailVerification(pendingVerifyUser);
+                showNotification("Correo de verificación reenviado.");
+            } catch (err) {
+                showNotification("No se pudo reenviar el correo. Intenta de nuevo en un momento.");
+            } finally {
+                btn.textContent = originalText;
+            }
+            startVerifyResendCountdown();
+        });
+
+        document.getElementById('cancelVerifyWaitingBtn').addEventListener('click', async () => {
+            clearInterval(verifyPollIntervalId);
+            clearInterval(verifyResendIntervalId);
+            if (pendingVerifyUser) {
+                try { await signOut(auth); } catch (err) { /* ignorar */ }
+            }
+            pendingVerifyUser = null;
+            document.getElementById('emailVerifyWaitingBackdrop').classList.remove('active');
+            registerSection.classList.add('hidden');
+            loginSection.classList.remove('hidden');
+            document.body.style.background = `url('${bgLogin}') no-repeat center center/cover`;
+        });
+
+        function setupPasswordToggle(inputID, eyeID) {
+            const passwordInput = document.getElementById(inputID);
+            const eyeIcon = document.getElementById(eyeID);
+
+            eyeIcon.addEventListener('click', () => {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            });
+        }
+
+        setupPasswordToggle('loginPassword', 'loginEye');
+        setupPasswordToggle('registerPassword', 'registerEye');
+
+        /* ============ RETOMAR VERIFICACIÓN AL CARGAR LA PÁGINA ============ */
+        // Si el usuario cerró Chrome (o la pestaña se reinició) mientras
+        // esperaba a verificar su correo, la sesión de Firebase sigue activa
+        // en el navegador aunque el temporizador/consulta en memoria se haya
+        // perdido. Al volver a cargar esta página, comprobamos ese caso:
+        // - Si ya verificó mientras tanto: lo mandamos directo a la biblioteca.
+        // - Si sigue sin verificar: retomamos la pantalla de espera, en vez
+        //   de dejarlo viendo el login como si no hubiera pasado nada.
+        let hasCheckedInitialAuthState = false;
+        onAuthStateChanged(auth, async (user) => {
+            if (hasCheckedInitialAuthState) return;
+            hasCheckedInitialAuthState = true;
+
+            if (!user) return;
+
+            try {
+                await user.reload();
+            } catch (err) {
+                console.error("Error comprobando sesión existente:", err);
+                return;
+            }
+
+            if (user.emailVerified) {
+                // Ya hay una sesión activa y verificada: se lo hacemos saber
+                // brevemente (para que no se sienta como un error o un salto
+                // repentino) y lo llevamos directo a su biblioteca, sin
+                // pedirle que vuelva a iniciar sesión.
+                showNotification("Ya tienes una sesión activa. Te llevamos a tu biblioteca...");
+                setTimeout(() => {
+                    window.location.href = REDIRECT_URL;
+                }, 1800);
+            } else {
+                // Sigue sin verificar: retomamos la pantalla de espera con
+                // detección automática, con el mismo correo de esa sesión.
+                openEmailVerificationWaitingScreen(user, user.email);
+            }
+        });
+    </script>
+</body>
+</html>
